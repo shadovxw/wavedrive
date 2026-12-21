@@ -68,13 +68,13 @@ function Navbar() {
     >
       <nav className="relative w-full h-16 px-5 sm:px-8 flex items-center justify-between gap-6">
         {/* Brand */}
-        <Link to="/" className="group font-mono text-sm font-semibold tracking-tight text-fg">
+        <a href="https://vrishank.shadovxw.me" className="group font-mono text-sm font-semibold tracking-tight text-fg">
           shadovxw<span className="text-accent transition-opacity group-hover:opacity-60">.</span>
-        </Link>
+        </a>
 
         {/* Desktop links: one pill follows the pointer and rests on the active page */}
         <ul
-          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-full bg-surface/60 p-1"
+          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 bg-surface/60 p-1"
           onMouseLeave={() => setHovered(null)}
         >
           {menuItems.map((item) => {
@@ -87,7 +87,7 @@ function Navbar() {
                   onMouseEnter={() => setHovered(item.path)}
                   onFocus={() => setHovered(item.path)}
                   onBlur={() => setHovered(null)}
-                  className={`relative z-10 block px-4 py-1.5 text-sm rounded-full transition-colors ${
+                  className={`relative z-10 block px-4 py-1.5 text-sm transition-colors ${
                     lit === item.path ? "text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
@@ -97,7 +97,7 @@ function Navbar() {
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                    className={`absolute inset-0 rounded-full ${isActive ? "bg-raised" : "bg-raised/60"}`}
+                    className={`absolute inset-0 ${isActive ? "bg-raised" : "bg-raised/60"}`}
                   />
                 )}
               </li>

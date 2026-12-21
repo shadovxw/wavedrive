@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Camera, Car, Check, CheckCircle2, Eye, EyeOff, Hand, Loader2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, EyeOff, Loader2, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import GestureArt from './GestureArt';
 
 const passwordRules = [
   { id: 1, label: '8+ characters', regex: /.{8,}/ },
@@ -10,12 +11,6 @@ const passwordRules = [
   { id: 3, label: 'Lowercase letter', regex: /[a-z]/ },
   { id: 4, label: 'Number', regex: /[0-9]/ },
   { id: 5, label: 'Special character', regex: /[^A-Za-z0-9]/ },
-];
-
-const steps = [
-  { icon: Camera, text: 'Your webcam streams frames to the server' },
-  { icon: Hand, text: 'A hand-tracking model reads the gesture' },
-  { icon: Car, text: 'The command reaches the car on the Pi' },
 ];
 
 const inputClass =
@@ -122,52 +117,39 @@ function EnhancedLoginSignup() {
   );
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-2">
-      {/* Left: brand panel (desktop only) */}
-      <aside className="relative hidden flex-col justify-between bg-surface p-10 lg:flex">
-        <Link to="/" className="font-mono text-sm font-semibold tracking-tight text-fg">
+    <main className="grid min-h-screen bg-surface lg:grid-cols-5">
+      {/* Left: gesture illustration (desktop only) */}
+      <aside className="relative hidden flex-col justify-between gap-8 bg-page p-10 lg:col-span-2 lg:flex">
+        <a href="https://vrishank.shadovxw.me" className="font-mono text-sm font-semibold tracking-tight text-fg">
           shadovxw<span className="text-accent">.</span>
-        </Link>
+        </a>
 
-        <div>
-          <h2 className="max-w-md text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-fg">
-            Drive with a <span className="text-accent">wave</span>.
-          </h2>
-          <ul className="mt-10 space-y-4">
-            {steps.map(({ icon: Icon, text }, i) => (
-              <li key={text} className="flex items-center gap-3 text-sm text-muted">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-ui)] bg-page">
-                  <Icon size={15} strokeWidth={1.5} className="text-fg" />
-                </span>
-                <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, '0')}</span>
-                {text}
-              </li>
-            ))}
-          </ul>
+        <div className="flex min-h-0 flex-1 items-center justify-center">
+          <GestureArt className="h-full max-h-[460px] w-full max-w-[340px]" />
         </div>
 
-        <p className="font-mono text-xs text-subtle">wave drive · gesture-controlled driving</p>
+        <div>
+          <h2 className="max-w-sm text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-fg xl:text-5xl">
+            Drive with a <span className="text-accent">wave</span>.
+          </h2>
+          <p className="mt-4 max-w-xs text-sm text-muted">
+            Wave your hand at the webcam and the car follows. No controller, no app.
+          </p>
+        </div>
       </aside>
 
-      {/* Right: form */}
-      <section className="relative flex flex-col px-5 py-8 sm:px-10">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="font-mono text-sm font-semibold tracking-tight text-fg lg:invisible">
+
+      <section className="relative flex flex-col px-5 py-8 sm:px-10 lg:col-span-3">
+        <div className="flex items-center justify-between lg:hidden">
+          <a href="https://vrishank.shadovxw.me" className="font-mono text-sm font-semibold tracking-tight text-fg">
             shadovxw<span className="text-accent">.</span>
-          </Link>
-          <button
-            onClick={() => navigate('/')}
-            className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
-          >
-            <ArrowLeft size={15} />
-            Explore without an account
-          </button>
+          </a>
         </div>
 
         <div className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-sm">
             {/* Mode switch */}
-            <div className="grid grid-cols-2 rounded-[var(--radius-ui)] bg-surface p-1 text-sm">
+            <div className="grid grid-cols-2 rounded-[var(--radius-ui)] bg-raised p-1 text-sm">
               {[
                 { mode: true, label: 'Sign in' },
                 { mode: false, label: 'Create account' },
@@ -185,7 +167,7 @@ function EnhancedLoginSignup() {
                     <motion.span
                       layoutId="auth-tab"
                       transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-                      className="absolute inset-0 rounded-[calc(var(--radius-ui)-2px)] bg-raised"
+                      className="absolute inset-0 rounded-[calc(var(--radius-ui)-2px)] bg-raised-hover shadow-sm shadow-black/10 light:bg-surface"
                     />
                   )}
                   <span className="relative">{label}</span>
@@ -308,6 +290,14 @@ function EnhancedLoginSignup() {
                     {isLogin ? 'Create one' : 'Sign in'}
                   </button>
                 </p>
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="mx-auto mt-3 flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
+                >
+                  <ArrowLeft size={15} />
+                  Explore without an account
+                </button>
               </motion.div>
             </AnimatePresence>
           </div>

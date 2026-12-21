@@ -27,7 +27,7 @@
   --color-invert: #f5f5f5;             /* primary button fill */
   --color-on-invert: #050505;
 
-  --radius-ui: 0.375rem;
+  --radius-ui: 0;                      /* square corners on cards, buttons and inputs */
 }
 
 html[data-theme="light"] {

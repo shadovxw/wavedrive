@@ -177,7 +177,7 @@ const TerminalComponent = ({ socket }) => {
     };
 
     const field =
-        'h-8 w-full rounded-md bg-white/[0.07] pl-8 pr-2 text-xs text-neutral-100 placeholder:text-neutral-500 transition-colors focus:bg-white/[0.1] focus:outline-none';
+        'h-8 w-full rounded-none bg-white/[0.07] pl-8 pr-2 text-xs text-neutral-100 placeholder:text-neutral-500 transition-colors focus:bg-white/[0.1] focus:outline-none';
     const fieldIcon = 'pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-500';
 
     return (
@@ -212,7 +212,7 @@ const TerminalComponent = ({ socket }) => {
                         </label>
                         <button
                             type="submit"
-                            className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md bg-neutral-100 px-3 text-xs font-medium text-neutral-900 transition-opacity hover:opacity-90"
+                            className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-none bg-neutral-100 px-3 text-xs font-medium text-neutral-900 transition-opacity hover:opacity-90"
                         >
                             <Plug size={13} /> Connect
                         </button>
@@ -220,7 +220,7 @@ const TerminalComponent = ({ socket }) => {
                 ) : (
                     <button
                         onClick={handleDisconnect}
-                        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md bg-red-500/10 px-3 text-xs text-red-400 transition-colors hover:bg-red-500/20"
+                        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-none bg-red-500/10 px-3 text-xs text-red-400 transition-colors hover:bg-red-500/20"
                     >
                         <Power size={13} /> Disconnect
                     </button>
