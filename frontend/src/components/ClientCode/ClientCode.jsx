@@ -1,158 +1,138 @@
-import React, { useState } from "react";
-import "./ClientCode.css";
+import React, { useEffect, useState, useRef, useCallback } from 'react';
+import { io } from 'socket.io-client';
+import GestureMapping from './GestureMapping';
 
-const ClientCodeInstructions = `# Raspberry Pi client code (sample)
-import base64
-import cv2
-import socket
-import socketio
-import time
-from flask import Flask, request
-from threading import Thread
+const MAX_LOGS = 100;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
-# Setup Flask
-app = Flask(__name__)
+const formatTimestamp = (date = new Date()) =>
+    date.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-# Setup SocketIO Client
-sio = socketio.Client()
-server_url = 'https://wavedrive-backend.onrender.com'  # UPDATE THIS if server is on different IP
-
-# Get local IP dynamically
-def get_local_ip():
-    try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(("8.8.8.8", 80))
-        ip = s.getsockname()[0]
-        s.close()
-        return ip
-    except Exception:
-        return "127.0.0.1"
-
-# ========== Flask Routes ==========
-@app.route('/command', methods=['POST'])
-def handle_command():
-    data = request.get_json()
-    command = data.get('command', '')
-    print(f"[FLASK] Received command: {command}")
-
-    if command == "forward":
-        print("[SIMULATION] Moving forward")
-    elif command == "reverse":
-        print("[SIMULATION] Moving reverse")
-    elif command == "stop":
-        print("[SIMULATION] Stopping")
-    else:
-        print("[SIMULATION] Unknown command")
-
-    return "Command received", 200
-
-@app.route('/me', methods=['GET'])
-def me():
-    return "Hello from WaveDrive client!"
-
-# ========== Video Feed ==========
-def send_frame():
-    cap = cv2.VideoCapture(0)
-    if not cap.isOpened():
-        print("Webcam not accessible")
-        return
-
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            continue
-
-        _, buffer = cv2.imencode('.jpg', frame)
-        encoded = base64.b64encode(buffer).decode('utf-8')
-
-        if sio.connected:
-            try:
-                sio.emit('rpi_feed', {'frame': f'data:image/jpeg;base64,{encoded}'})
-            except Exception as e:
-                print(f"[SOCKET.IO] Emit error: {e}")
-
-        time.sleep(0.1)
-
-# ========== SocketIO Events ==========
-@sio.event
-def connect():
-    print("[SOCKET.IO] Connected")
-    ip = get_local_ip()
-    print(f"[REGISTER] Sending IP: {ip}")
-    sio.emit('register_ip', {'ip': ip})
-
-@sio.event
-def disconnect():
-    print("[SOCKET.IO] Disconnected")
-
-@sio.event
-def connect_error(data):
-    print("[SOCKET.IO] Connection failed:", data)
-
-@sio.event
-def command_to_client(data):
-    command = data['command']
-    print(f"[SOCKET.IO] Command from server: {command}")
-    handle_command_simulated(command)
-
-# Local simulation only
-def handle_command_simulated(command):
-    print(f"[SIMULATED] Executing: {command}")
-
-# ========== Threads ==========
-def run_flask():
-    app.run(host='0.0.0.0', port=5000, threaded=True)
-
-def connect_to_server():
-    while True:
-        try:
-            if not sio.connected:
-                print(f"[CONNECT] Trying {server_url}...")
-                sio.connect(server_url)
-            break
-        except Exception as e:
-            print(f"[ERROR] Could not connect: {e}")
-            time.sleep(5)
-
-# ========== Run All ==========
-flask_thread = Thread(target=run_flask)
-flask_thread.start()
-
-video_thread = Thread(target=send_frame)
-video_thread.start()
-
-connect_to_server()
-sio.wait()
-`;
-
-const ClientCode = () => {
-  const [copied, setCopied] = useState(false);
-  
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(ClientCodeInstructions).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
-
-  return (
-    <div className="container">
-      <div className="code-section">
-        <h2>Raspberry Pi Client Code</h2>
-        <button className="copy-btn" onClick={handleCopy}>📋 Copy</button>
-        {copied && <p className="copied-text">Copied!</p>}
-        <pre className="code-block"><code>{ClientCodeInstructions}</code></pre>
-      </div>
-
-      <div className="instruction-section">
-        <h2>Install Dependencies</h2>
-        <pre className="install-box">
-          <code>pip install opencv-python flask request socketio</code>
-        </pre>
-      </div>
-    </div>
-  );
+const LOG_DOT = {
+    info: 'bg-subtle',
+    success: 'bg-emerald-500',
+    error: 'bg-red-500',
 };
+
+const ConnectionStatus = ({ isConnected }) => (
+    <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs">
+        <span className="relative flex h-2 w-2">
+            {isConnected && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />}
+            <span className={`relative inline-flex h-2 w-2 rounded-full ${isConnected ? 'bg-emerald-500' : 'bg-red-500'}`} />
+        </span>
+        <span className="text-muted">stream</span>
+        <span className={isConnected ? 'text-emerald-500' : 'text-red-500'}>{isConnected ? 'Connected' : 'Disconnected'}</span>
+    </div>
+);
+
+function ClientCode() {
+    const [logs, setLogs] = useState([]);
+    const [isConnected, setIsConnected] = useState(false);
+    const [currentGesture, setCurrentGesture] = useState('NONE');
+
+    const socketRef = useRef(null);
+    const logsBoxRef = useRef(null);
+
+    const addLog = useCallback((message, type = 'info') => {
+        setLogs(prev => [...prev, { time: formatTimestamp(), message, type }].slice(-MAX_LOGS));
+    }, []);
+
+    const initializeSocket = useCallback(() => {
+        if (socketRef.current) socketRef.current.disconnect();
+
+        const socket = io(API_BASE_URL, {
+            reconnection: true,
+            reconnectionDelay: 1000,
+            reconnectionAttempts: 5,
+        });
+
+        socket.on('connect', () => {
+            setIsConnected(true);
+            addLog('Connected to real-time stream', 'success');
+        });
+
+        socket.on('disconnect', () => {
+            setIsConnected(false);
+            addLog('Disconnected from real-time stream', 'error');
+        });
+
+        socket.on('connect_error', (error) => {
+            setIsConnected(false);
+            addLog(`Connection error: ${error.message}`, 'error');
+        });
+
+        socket.on('webcam_result', (data) => {
+            if (data.gesture) setCurrentGesture(data.gesture);
+            if (data.log) addLog(data.log);
+        });
+
+        socketRef.current = socket;
+    }, [addLog]);
+
+    useEffect(() => {
+        initializeSocket();
+        return () => socketRef.current?.disconnect();
+    }, [initializeSocket]);
+
+    // Keep the log panel scrolled to the newest line (scrolls the panel only, not the page)
+    useEffect(() => {
+        const box = logsBoxRef.current;
+        if (box) box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    }, [logs]);
+
+    const handleClearLogs = useCallback(() => {
+        setLogs([]);
+        addLog('Logs cleared');
+    }, [addLog]);
+
+    return (
+        <main className="min-h-screen px-5 pt-24 pb-10 sm:px-8">
+            {/* Header */}
+            <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p className="font-mono text-xs uppercase tracking-widest text-subtle">Codebase</p>
+                    <h1 className="mt-2 text-3xl font-semibold tracking-tight text-fg">Gesture mapping.</h1>
+                    <p className="mt-2 max-w-xl text-sm text-muted">
+                        How each hand gesture is detected, and the command it sends to the car.
+                    </p>
+                </div>
+                <ConnectionStatus isConnected={isConnected} />
+            </div>
+
+            <div className="mt-8 grid items-start gap-6 xl:grid-cols-12">
+                <div className="xl:col-span-8">
+                    <GestureMapping currentGesture={currentGesture} />
+                </div>
+
+                {/* Real-time logs */}
+                <aside className="flex h-[560px] flex-col overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface xl:sticky xl:top-24 xl:col-span-4">
+                    <header className="flex h-11 shrink-0 items-center justify-between border-b border-line px-4">
+                        <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">Live logs</h2>
+                        <button
+                            onClick={handleClearLogs}
+                            aria-label="Clear logs"
+                            className="h-7 rounded-[var(--radius-ui)] px-2 text-xs text-muted transition-colors hover:bg-raised hover:text-fg"
+                        >
+                            Clear
+                        </button>
+                    </header>
+                    <div ref={logsBoxRef} className="flex-grow overflow-y-auto p-2 font-mono text-xs [scrollbar-width:thin]">
+                        {logs.length === 0 ? (
+                            <p className="px-2 py-1.5 text-subtle">Waiting for logs…</p>
+                        ) : (
+                            logs.map((log, i) => (
+                                <div key={i} className="flex items-start gap-2.5 rounded px-2 py-1.5 transition-colors hover:bg-raised">
+                                    <span className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${LOG_DOT[log.type] || LOG_DOT.info}`} />
+                                    <span className="shrink-0 text-subtle">{log.time}</span>
+                                    <span className={`break-words ${log.type === 'error' ? 'text-red-500' : 'text-muted'}`}>{log.message}</span>
+                                </div>
+                            ))
+                        )}
+                    </div>
+                </aside>
+            </div>
+        </main>
+    );
+}
 
 export default ClientCode;
