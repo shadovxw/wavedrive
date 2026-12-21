@@ -1,68 +1,89 @@
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* Light theme variant, for the rare class that must differ: light:bg-... */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Look shared with PORTFOLIO and BLABLAVERSE: matte black (or paper in light),
+   neutral greys, hairline borders, small radius, one accent (cyan / ink blue).
+   Components use these names: bg-page, bg-surface, text-fg, text-muted, border-line, text-accent... */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  /* No borders on the site: these fills are what set cards, inputs and pills apart */
+  --color-page: #050505;               /* page background */
+  --color-surface: #0f0f0f;            /* cards, panels */
+  --color-raised: #1a1a1a;             /* inputs, pills, filled buttons, hover */
+  --color-raised-hover: #242424;       /* hover on raised fills */
+  --color-fg: #f5f5f5;                 /* main text */
+  --color-muted: #a3a3a3;              /* secondary text */
+  --color-subtle: #737373;             /* labels, captions */
+  --color-line: rgb(255 255 255 / 9%); /* hairline borders */
+  --color-line-strong: rgb(255 255 255 / 16%);
+  --color-accent: #22d3ee;             /* the one accent */
+  --color-on-accent: #000000;          /* text on accent fills */
+  --color-invert: #f5f5f5;             /* primary button fill */
+  --color-on-invert: #050505;
+
+  --radius-ui: 0;                      /* square corners on cards, buttons and inputs */
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #f4f4f3;
+  --color-surface: #ffffff;
+  --color-raised: #ebebe9;
+  --color-raised-hover: #e1e1df;
+  --color-fg: #111113;
+  --color-muted: #5c5c63;
+  --color-subtle: #8a8a90;
+  --color-line: #e5e5e3;
+  --color-line-strong: #d4d4d2;
+  --color-accent: oklch(54.6% 0.245 262.881);
+  --color-on-accent: #ffffff;
+  --color-invert: #111113;
+  --color-on-invert: #fafaf9;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  background: var(--color-page);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+button:not(:disabled),
+[role="button"]:not(:disabled) {
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* xterm: thin dark scrollbar in both themes (the terminal itself is always dark) */
+.xterm .xterm-viewport {
+  color-scheme: dark;
+  background-color: transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-accent) 60%, transparent);
+  outline-offset: 2px;
 }

@@ -1,0 +1,7 @@
+flask
+flask-cors
+flask-compress
+mediapipe
+opencv-python
+numpy
+gunicorn
