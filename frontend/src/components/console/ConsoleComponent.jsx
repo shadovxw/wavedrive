@@ -14,8 +14,8 @@ const STATUS = {
 // A camera panel: label bar on top, black video area below
 function FeedPanel({ icon: Icon, title, badge, children }) {
   return (
-    <section className="overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface">
-      <header className="flex h-11 items-center justify-between border-b border-line px-4">
+    <section className="overflow-hidden rounded-[var(--radius-ui)] bg-surface">
+      <header className="flex h-11 items-center justify-between px-4">
         <h2 className="flex items-center gap-2 text-sm text-fg">
           <Icon size={15} strokeWidth={1.75} className="text-muted" />
           {title}
@@ -179,7 +179,7 @@ function ConsoleComponent() {
           <p className="font-mono text-xs uppercase tracking-widest text-subtle">Console</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-fg">Live console.</h1>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs">
+        <div className="inline-flex items-center gap-2 rounded-full bg-raised px-3 py-1.5 font-mono text-xs">
           <span className="relative flex h-2 w-2">
             {!offline && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${s.dot}`} />}
             <span className={`relative inline-flex h-2 w-2 rounded-full ${s.dot}`} />
@@ -238,16 +238,16 @@ function ConsoleComponent() {
             </FeedPanel>
           </div>
 
-          <div className="h-[380px] overflow-hidden rounded-[var(--radius-ui)] border border-line">
+          <div className="h-[380px] overflow-hidden rounded-[var(--radius-ui)]">
             <TerminalComponent socket={socketRef.current} status={status} />
           </div>
         </div>
 
         {/* Controls */}
         <aside className="space-y-6 xl:sticky xl:top-24 xl:col-span-4">
-          <section className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
+          <section className="rounded-[var(--radius-ui)] bg-surface p-6">
             <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">Current gesture</h2>
-            <div className="mt-4 flex h-28 items-center justify-center rounded-[var(--radius-ui)] border border-line bg-page">
+            <div className="mt-4 flex h-28 items-center justify-center rounded-[var(--radius-ui)] bg-page">
               <span
                 key={command}
                 className={`font-mono text-3xl font-medium tracking-wider ${command === "IDLE" ? "text-subtle" : "text-accent"}`}
@@ -260,7 +260,7 @@ function ConsoleComponent() {
               {streaming ? (
                 <button
                   onClick={stopWebcam}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-ui)] border border-red-500/40 text-sm font-medium text-red-500 transition-colors hover:bg-red-500/10"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-ui)] bg-red-500/10 text-sm font-medium text-red-500 transition-colors hover:bg-red-500/20"
                 >
                   <Square size={14} fill="currentColor" />
                   Stop driving
@@ -286,7 +286,7 @@ function ConsoleComponent() {
           </section>
 
           {status === "connected" && (
-            <section className="rounded-[var(--radius-ui)] border border-line bg-surface p-6">
+            <section className="rounded-[var(--radius-ui)] bg-surface p-6">
               <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">Raspberry Pi address</h2>
               <p className="mt-2 text-sm text-muted">Set the car's IP if it didn't register on its own.</p>
               <form onSubmit={manuallyRegisterIP} className="mt-4 flex gap-2">
@@ -295,11 +295,11 @@ function ConsoleComponent() {
                   value={ip}
                   onChange={(e) => setIp(e.target.value)}
                   placeholder="192.168.1.20"
-                  className="h-10 min-w-0 flex-1 rounded-[var(--radius-ui)] border border-line bg-page px-3 font-mono text-sm text-fg placeholder:text-subtle focus:border-line-strong focus:outline-none"
+                  className="h-10 min-w-0 flex-1 rounded-[var(--radius-ui)] bg-raised px-3 font-mono text-sm text-fg placeholder:text-subtle focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="h-10 rounded-[var(--radius-ui)] border border-line px-4 text-sm text-fg transition-colors hover:border-line-strong hover:bg-raised"
+                  className="h-10 rounded-[var(--radius-ui)] bg-raised px-4 text-sm text-fg transition-colors hover:bg-raised-hover"
                 >
                   Set
                 </button>

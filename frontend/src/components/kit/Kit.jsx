@@ -71,14 +71,14 @@ function Kit() {
           )}
 
           {!loading && error && (
-            <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-10 text-center">
+            <div className="rounded-[var(--radius-ui)] bg-surface p-10 text-center">
               <p className="text-fg">Couldn't load the kits.</p>
               <p className="mt-1 text-sm text-muted">Check that the backend is running, then refresh.</p>
             </div>
           )}
 
           {!loading && !error && products.length === 0 && (
-            <div className="rounded-[var(--radius-ui)] border border-line bg-surface p-10 text-center text-muted">
+            <div className="rounded-[var(--radius-ui)] bg-surface p-10 text-center text-muted">
               No kits available yet.
             </div>
           )}
@@ -95,13 +95,13 @@ function Kit() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="group grid overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface lg:grid-cols-5"
+                className="group grid overflow-hidden rounded-[var(--radius-ui)] bg-surface lg:grid-cols-5"
               >
                 {/* Image */}
-                <div className="relative min-h-[280px] overflow-hidden border-b border-line bg-raised lg:col-span-2 lg:border-b-0 lg:border-r">
+                <div className="relative min-h-[280px] overflow-hidden bg-raised lg:col-span-2">
                   <span
-                    className={`absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] backdrop-blur-sm ${
-                      flagship ? "border-accent/40 bg-page/70 text-accent" : "border-line-strong bg-page/70 text-muted"
+                    className={`absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] backdrop-blur-sm ${
+                      flagship ? "bg-page/80 text-accent" : "bg-page/80 text-muted"
                     }`}
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${flagship ? "bg-accent" : "bg-subtle"}`} />
@@ -126,7 +126,7 @@ function Kit() {
                   </div>
                   <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">{product.description}</p>
 
-                  <div className="my-8 h-px bg-line" />
+                  <div className="h-8" aria-hidden />
 
                   <div className="grid flex-grow gap-8 md:grid-cols-2">
                     <div>
@@ -166,7 +166,7 @@ function Kit() {
                     </button>
                     <button
                       onClick={() => addToCart(product)}
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-ui)] border border-line px-5 text-sm text-fg transition-colors hover:border-line-strong hover:bg-raised sm:flex-none"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-ui)] bg-raised px-5 text-sm text-fg transition-colors hover:bg-raised-hover sm:flex-none"
                     >
                       {inCart > 0 ? <Plus size={16} /> : <ShoppingBag size={16} strokeWidth={1.75} />}
                       {inCart > 0 ? `Add more (${inCart} in cart)` : "Add to cart"}

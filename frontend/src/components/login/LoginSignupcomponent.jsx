@@ -19,7 +19,7 @@ const steps = [
 ];
 
 const inputClass =
-  'h-11 w-full rounded-[var(--radius-ui)] border border-line bg-page px-3 text-sm text-fg placeholder:text-subtle transition-colors hover:border-line-strong focus:border-line-strong focus:outline-none';
+  'h-11 w-full rounded-[var(--radius-ui)] bg-raised px-3 text-sm text-fg placeholder:text-subtle focus:outline-none';
 
 function Field({ label, id, children, aside }) {
   return (
@@ -124,7 +124,7 @@ function EnhancedLoginSignup() {
   return (
     <main className="grid min-h-screen lg:grid-cols-2">
       {/* Left: brand panel (desktop only) */}
-      <aside className="relative hidden flex-col justify-between border-r border-line bg-surface p-10 lg:flex">
+      <aside className="relative hidden flex-col justify-between bg-surface p-10 lg:flex">
         <Link to="/" className="font-mono text-sm font-semibold tracking-tight text-fg">
           shadovxw<span className="text-accent">.</span>
         </Link>
@@ -136,7 +136,7 @@ function EnhancedLoginSignup() {
           <ul className="mt-10 space-y-4">
             {steps.map(({ icon: Icon, text }, i) => (
               <li key={text} className="flex items-center gap-3 text-sm text-muted">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-ui)] border border-line bg-page">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-ui)] bg-page">
                   <Icon size={15} strokeWidth={1.5} className="text-fg" />
                 </span>
                 <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, '0')}</span>
@@ -167,7 +167,7 @@ function EnhancedLoginSignup() {
         <div className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-sm">
             {/* Mode switch */}
-            <div className="grid grid-cols-2 rounded-[var(--radius-ui)] border border-line bg-surface p-1 text-sm">
+            <div className="grid grid-cols-2 rounded-[var(--radius-ui)] bg-surface p-1 text-sm">
               {[
                 { mode: true, label: 'Sign in' },
                 { mode: false, label: 'Create account' },
@@ -185,7 +185,7 @@ function EnhancedLoginSignup() {
                     <motion.span
                       layoutId="auth-tab"
                       transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-                      className="absolute inset-0 rounded-[calc(var(--radius-ui)-2px)] border border-line-strong bg-raised"
+                      className="absolute inset-0 rounded-[calc(var(--radius-ui)-2px)] bg-raised"
                     />
                   )}
                   <span className="relative">{label}</span>
@@ -274,7 +274,7 @@ function EnhancedLoginSignup() {
                   )}
 
                   {errorMessage && (
-                    <p role="alert" className="rounded-[var(--radius-ui)] border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-sm text-red-500">
+                    <p role="alert" className="rounded-[var(--radius-ui)] bg-red-500/10 px-3 py-2.5 text-sm text-red-500">
                       {errorMessage}
                     </p>
                   )}
@@ -322,7 +322,7 @@ function EnhancedLoginSignup() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             role="status"
-            className="fixed right-6 top-6 z-50 flex items-start gap-3 rounded-[var(--radius-ui)] border border-line bg-surface px-4 py-3 shadow-lg shadow-black/10"
+            className="fixed right-6 top-6 z-50 flex items-start gap-3 rounded-[var(--radius-ui)] bg-surface px-4 py-3 shadow-lg shadow-black/10"
           >
             <CheckCircle2 size={18} className="mt-0.5 text-emerald-500" />
             <div>

@@ -49,7 +49,7 @@ function LandingComponent() {
       {/* Hero */}
       <section className="relative pt-40 pb-24 px-5">
         <div className="relative mx-auto max-w-6xl">
-          <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 font-mono text-xs text-muted">
+          <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2 rounded-full bg-raised px-3 py-1 font-mono text-xs text-muted">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
@@ -75,7 +75,7 @@ function LandingComponent() {
             </Link>
             <Link
               to="/kit"
-              className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-ui)] border border-line px-5 text-sm text-fg transition-colors hover:border-line-strong hover:bg-raised"
+              className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-ui)] bg-raised px-5 text-sm text-fg transition-colors hover:bg-raised-hover"
             >
               Get the kit
             </Link>
@@ -86,7 +86,7 @@ function LandingComponent() {
       {/* Features */}
       <section className="px-5 pb-24">
         <div className="mx-auto max-w-6xl">
-          <div className="grid overflow-hidden rounded-[var(--radius-ui)] border border-line md:grid-cols-3">
+          <div className="grid gap-3 md:grid-cols-3">
             {features.map(({ n, icon: Icon, title, text, to, cta }, i) => (
               <motion.div
                 key={n}
@@ -94,7 +94,7 @@ function LandingComponent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className={`border-line ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""}`}
+                className="overflow-hidden rounded-[var(--radius-ui)]"
               >
                 <Link to={to} className="group flex h-full flex-col bg-surface p-8 transition-colors hover:bg-raised">
                   <div className="flex items-center justify-between">
@@ -115,7 +115,7 @@ function LandingComponent() {
       </section>
 
       {/* How it works */}
-      <section className="border-t border-line px-5 py-24">
+      <section className="px-5 py-24">
         <div className="mx-auto max-w-6xl">
           <p className="font-mono text-xs uppercase tracking-widest text-subtle">How it works</p>
           <h2 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight text-fg">From your hand to the wheels in three hops.</h2>
@@ -123,10 +123,9 @@ function LandingComponent() {
             {steps.map(({ icon: Icon, title, text }, i) => (
               <li key={title} className="relative">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-ui)] border border-line bg-surface">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-ui)] bg-surface">
                     <Icon size={17} strokeWidth={1.5} className="text-fg" />
                   </span>
-                  {i < steps.length - 1 && <span className="hidden h-px flex-1 bg-line md:block" aria-hidden />}
                 </div>
                 <h3 className="mt-5 font-medium text-fg">
                   <span className="mr-2 font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>

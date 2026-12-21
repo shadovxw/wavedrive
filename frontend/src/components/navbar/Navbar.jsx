@@ -62,8 +62,8 @@ function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-[1100] border-b transition-colors duration-300 ${
-        scrolled || menuOpen ? "bg-page/75 backdrop-blur-md border-line" : "bg-transparent border-transparent"
+      className={`fixed top-0 inset-x-0 z-[1100] transition-colors duration-300 ${
+        scrolled || menuOpen ? "bg-page/75 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <nav className="relative w-full h-16 px-5 sm:px-8 flex items-center justify-between gap-6">
@@ -74,7 +74,7 @@ function Navbar() {
 
         {/* Desktop links: one pill follows the pointer and rests on the active page */}
         <ul
-          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-surface/60 p-1"
+          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-full bg-surface/60 p-1"
           onMouseLeave={() => setHovered(null)}
         >
           {menuItems.map((item) => {
@@ -97,7 +97,7 @@ function Navbar() {
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                    className={`absolute inset-0 rounded-full ${isActive ? "bg-raised border border-line-strong" : "bg-raised/60"}`}
+                    className={`absolute inset-0 rounded-full ${isActive ? "bg-raised" : "bg-raised/60"}`}
                   />
                 )}
               </li>
@@ -120,13 +120,13 @@ function Navbar() {
             {theme === "light" ? <Moon size={17} strokeWidth={1.75} /> : <Sun size={17} strokeWidth={1.75} />}
           </button>
 
-          <div className="hidden md:flex items-center gap-3 ml-2 pl-3 border-l border-line">
+          <div className="hidden md:flex items-center gap-3 ml-2">
             {currentUser ? (
               <>
                 <span className="font-mono text-xs text-muted">{name}</span>
                 <button
                   onClick={handleLogout}
-                  className="h-8 px-3 text-sm rounded-[var(--radius-ui)] border border-line text-muted hover:text-fg hover:border-line-strong transition-colors"
+                  className="h-8 px-3 text-sm rounded-[var(--radius-ui)] bg-raised text-muted hover:text-fg hover:bg-raised-hover transition-colors"
                 >
                   Log out
                 </button>
@@ -155,7 +155,7 @@ function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden h-[calc(100dvh-4rem)] border-t border-line bg-page px-5 py-6 flex flex-col">
+        <div className="md:hidden h-[calc(100dvh-4rem)] bg-page px-5 py-6 flex flex-col">
           {menuItems.map((item, idx) => (
             <motion.div
               key={item.path}
@@ -165,7 +165,7 @@ function Navbar() {
             >
               <Link
                 to={item.path}
-                className={`flex items-center justify-between py-4 border-b border-line text-2xl tracking-tight ${
+                className={`flex items-center justify-between py-4 text-2xl tracking-tight ${
                   active === item.path ? "text-fg" : "text-muted"
                 }`}
               >
@@ -176,7 +176,7 @@ function Navbar() {
           ))}
           <div className="mt-auto">
             {currentUser ? (
-              <button onClick={handleLogout} className="w-full h-11 rounded-[var(--radius-ui)] border border-line text-fg">
+              <button onClick={handleLogout} className="w-full h-11 rounded-[var(--radius-ui)] bg-raised text-fg">
                 Log out ({name})
               </button>
             ) : (

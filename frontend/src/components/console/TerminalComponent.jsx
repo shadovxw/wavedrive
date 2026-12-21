@@ -177,14 +177,14 @@ const TerminalComponent = ({ socket }) => {
     };
 
     const field =
-        'h-8 w-full rounded-md border border-white/10 bg-white/[0.04] pl-8 pr-2 text-xs text-neutral-100 placeholder:text-neutral-500 transition-colors focus:border-white/25 focus:outline-none';
+        'h-8 w-full rounded-md bg-white/[0.07] pl-8 pr-2 text-xs text-neutral-100 placeholder:text-neutral-500 transition-colors focus:bg-white/[0.1] focus:outline-none';
     const fieldIcon = 'pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-500';
 
     return (
         <div className="relative flex h-full w-full flex-col overflow-hidden font-mono text-sm" style={{ background: TERM_BG }}>
 
             {/* Connection bar */}
-            <div className="z-10 flex flex-col items-start justify-between gap-3 border-b border-white/10 px-3 py-2.5 xl:flex-row xl:items-center">
+            <div className="z-10 flex flex-col items-start justify-between gap-3 bg-white/[0.03] px-3 py-2.5 xl:flex-row xl:items-center">
                 <div className="flex items-center gap-2 text-xs">
                     <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'animate-pulse bg-emerald-400' : 'bg-neutral-600'}`} />
                     <span className="text-neutral-400">ssh</span>
@@ -220,7 +220,7 @@ const TerminalComponent = ({ socket }) => {
                 ) : (
                     <button
                         onClick={handleDisconnect}
-                        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md border border-red-500/30 px-3 text-xs text-red-400 transition-colors hover:bg-red-500/10"
+                        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md bg-red-500/10 px-3 text-xs text-red-400 transition-colors hover:bg-red-500/20"
                     >
                         <Power size={13} /> Disconnect
                     </button>
@@ -229,7 +229,7 @@ const TerminalComponent = ({ socket }) => {
 
             {/* Error */}
             {error && (
-                <div className="z-10 border-b border-red-500/20 bg-red-500/10 px-3 py-1.5 text-xs text-red-400">
+                <div className="z-10 bg-red-500/10 px-3 py-1.5 text-xs text-red-400">
                     {error}
                 </div>
             )}

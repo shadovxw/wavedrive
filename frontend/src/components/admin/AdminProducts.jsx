@@ -11,7 +11,7 @@ const emptyForm = { name: '', description: '', price: '', image: '', stock: '', 
 const formatPrice = (p) => `₹${Number(p).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
 const inputClass =
-    'w-full rounded-[var(--radius-ui)] border border-line bg-page px-3 py-2 text-sm text-fg placeholder:text-subtle transition-colors hover:border-line-strong focus:border-line-strong focus:outline-none';
+    'w-full rounded-[var(--radius-ui)] bg-raised px-3 py-2 text-sm text-fg placeholder:text-subtle focus:outline-none';
 
 function Field({ label, children }) {
     return (
@@ -99,7 +99,7 @@ function AdminProducts() {
         return (
             <main className="flex min-h-screen items-center justify-center px-5">
                 <div className="flex max-w-sm flex-col items-center text-center">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-ui)] border border-line bg-surface text-muted">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-ui)] bg-surface text-muted">
                         <Lock size={20} strokeWidth={1.5} />
                     </span>
                     <h1 className="mt-6 text-lg font-medium text-fg">Sign in to manage products</h1>
@@ -130,7 +130,7 @@ function AdminProducts() {
 
                 <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
                     {/* Form */}
-                    <section className="rounded-[var(--radius-ui)] border border-line bg-surface p-6 lg:sticky lg:top-24">
+                    <section className="rounded-[var(--radius-ui)] bg-surface p-6 lg:sticky lg:top-24">
                         <div className="flex items-center justify-between">
                             <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">
                                 {editingId ? 'Edit product' : 'Add product'}
@@ -173,7 +173,7 @@ function AdminProducts() {
                             </Field>
 
                             {error && (
-                                <p role="alert" className="rounded-[var(--radius-ui)] border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-500">
+                                <p role="alert" className="rounded-[var(--radius-ui)] bg-red-500/10 px-3 py-2 text-sm text-red-500">
                                     {error}
                                 </p>
                             )}
@@ -191,18 +191,18 @@ function AdminProducts() {
                     {/* List */}
                     <section className="lg:col-span-2">
                         {products.length === 0 ? (
-                            <div className="rounded-[var(--radius-ui)] border border-line bg-surface px-6 py-16 text-center text-sm text-muted">
+                            <div className="rounded-[var(--radius-ui)] bg-surface px-6 py-16 text-center text-sm text-muted">
                                 No products yet. Add one with the form.
                             </div>
                         ) : (
-                            <ul className="divide-y divide-line overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface">
+                            <ul className="space-y-2">
                                 {products.map(product => (
                                     <li
                                         key={product.id}
-                                        className={`relative flex items-center gap-4 p-4 transition-colors ${editingId === product.id ? 'bg-raised' : ''}`}
+                                        className={`relative flex items-center gap-4 overflow-hidden rounded-[var(--radius-ui)] p-4 transition-colors ${editingId === product.id ? 'bg-raised' : 'bg-surface'}`}
                                     >
                                         {editingId === product.id && <span className="absolute inset-y-0 left-0 w-0.5 bg-accent" aria-hidden />}
-                                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[var(--radius-ui)] border border-line bg-raised">
+                                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[var(--radius-ui)] bg-raised">
                                             {product.image && <img src={product.image} alt={product.name} className="h-full w-full object-cover" />}
                                         </div>
                                         <div className="min-w-0 flex-grow">

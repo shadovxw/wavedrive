@@ -15,7 +15,7 @@ const SectionTitle = ({ children, action }) => (
 );
 
 const GestureRow = ({ gesture, command, description, isActive }) => (
-    <li className={`relative flex items-center gap-4 px-5 py-4 transition-colors ${isActive ? 'bg-raised' : ''}`}>
+    <li className={`relative flex items-center gap-4 overflow-hidden rounded-[var(--radius-ui)] px-5 py-4 transition-colors ${isActive ? 'bg-raised' : 'bg-surface'}`}>
         {isActive && <span className="absolute inset-y-0 left-0 w-0.5 bg-accent" aria-hidden />}
 
         <div className="min-w-0 flex-1">
@@ -36,8 +36,8 @@ const GestureRow = ({ gesture, command, description, isActive }) => (
         <ArrowRight size={15} className="shrink-0 text-subtle" />
 
         <code
-            className={`w-20 shrink-0 rounded-[var(--radius-ui)] border px-2 py-1 text-center font-mono text-xs ${
-                isActive ? 'border-accent/40 text-accent' : 'border-line text-fg'
+            className={`w-20 shrink-0 rounded-[var(--radius-ui)] px-2 py-1 text-center font-mono text-xs ${
+                isActive ? 'bg-accent/10 text-accent' : 'bg-raised text-fg'
             }`}
         >
             {command}
@@ -48,14 +48,13 @@ const GestureRow = ({ gesture, command, description, isActive }) => (
 const HandLandmarks = ({ landmarks }) => (
     <section>
         <SectionTitle>Hand landmarks used</SectionTitle>
-        {/* 1px gaps over a line-coloured background draw the hairlines between cells */}
-        <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-ui)] border border-line bg-line sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {Object.entries(landmarks).map(([finger, indices]) => (
-                <div key={finger} className="bg-surface p-4">
+                <div key={finger} className="rounded-[var(--radius-ui)] bg-surface p-4">
                     <div className="text-sm capitalize text-fg">{finger}</div>
                     <div className="mt-2 flex flex-wrap gap-1">
                         {indices.map(idx => (
-                            <span key={idx} className="rounded border border-line bg-page px-1.5 py-0.5 font-mono text-[11px] text-muted">
+                            <span key={idx} className="rounded bg-raised px-1.5 py-0.5 font-mono text-[11px] text-muted">
                                 {idx}
                             </span>
                         ))}
@@ -101,13 +100,13 @@ function GestureMapping({ currentGesture }) {
 
     if (error) {
         return (
-            <div className="flex flex-col items-center rounded-[var(--radius-ui)] border border-line bg-surface px-6 py-14 text-center">
+            <div className="flex flex-col items-center rounded-[var(--radius-ui)] bg-surface px-6 py-14 text-center">
                 <AlertTriangle size={20} strokeWidth={1.5} className="text-red-500" />
                 <p className="mt-4 text-fg">Couldn't load the gesture mapping</p>
                 <p className="mt-1 font-mono text-xs text-muted">{error}</p>
                 <button
                     onClick={fetchMapping}
-                    className="mt-6 inline-flex h-9 items-center gap-2 rounded-[var(--radius-ui)] border border-line px-4 text-sm text-fg transition-colors hover:border-line-strong hover:bg-raised"
+                    className="mt-6 inline-flex h-9 items-center gap-2 rounded-[var(--radius-ui)] bg-raised px-4 text-sm text-fg transition-colors hover:bg-raised-hover"
                 >
                     <RefreshCw size={14} />
                     Retry
@@ -135,7 +134,7 @@ function GestureMapping({ currentGesture }) {
                     Gesture → command
                 </SectionTitle>
 
-                <ul className="mt-4 divide-y divide-line overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface">
+                <ul className="mt-4 space-y-2">
                     {gesture_commands && Object.entries(gesture_commands).map(([gesture, command]) => (
                         <GestureRow
                             key={gesture}

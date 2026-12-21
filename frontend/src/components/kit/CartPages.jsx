@@ -147,8 +147,8 @@ function CartPages() {
 
           {cartItems.length === 0 ? (
             /* Empty state */
-            <div className="mt-12 flex flex-col items-center rounded-[var(--radius-ui)] border border-line bg-surface px-6 py-20 text-center">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-ui)] border border-line bg-raised text-muted">
+            <div className="mt-12 flex flex-col items-center rounded-[var(--radius-ui)] bg-surface px-6 py-20 text-center">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-ui)] bg-raised text-muted">
                 <Package size={20} strokeWidth={1.5} />
               </span>
               <h2 className="mt-6 text-lg font-medium text-fg">Your cart is empty</h2>
@@ -166,8 +166,8 @@ function CartPages() {
           ) : (
             <div className="mt-12 grid items-start gap-6 lg:grid-cols-3">
               {/* Items */}
-              <div className="overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface lg:col-span-2">
-                <ul className="divide-y divide-line">
+              <div className="space-y-2 lg:col-span-2">
+                <ul className="space-y-2">
                   <AnimatePresence initial={false}>
                     {cartItems.map((item) => (
                       <motion.li
@@ -175,9 +175,9 @@ function CartPages() {
                         layout
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="flex items-center gap-5 p-5 sm:p-6"
+                        className="flex items-center gap-5 overflow-hidden rounded-[var(--radius-ui)] bg-surface p-5 sm:p-6"
                       >
-                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[var(--radius-ui)] border border-line bg-raised">
+                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[var(--radius-ui)] bg-raised">
                           {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-cover" />}
                         </div>
 
@@ -198,7 +198,7 @@ function CartPages() {
                           </div>
 
                           <div className="mt-4 flex items-center justify-between gap-4">
-                            <div className="inline-flex h-9 items-center rounded-[var(--radius-ui)] border border-line">
+                            <div className="inline-flex h-9 items-center rounded-[var(--radius-ui)] bg-raised">
                               <button
                                 onClick={() => updateQuantity(item.name, -1)}
                                 disabled={item.quantity <= 1}
@@ -224,7 +224,7 @@ function CartPages() {
                   </AnimatePresence>
                 </ul>
 
-                <div className="border-t border-line px-5 py-4 sm:px-6">
+                <div className="px-1 pt-2">
                   <Link to="/kit" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
                     <ArrowLeft size={15} /> Continue shopping
                   </Link>
@@ -232,7 +232,7 @@ function CartPages() {
               </div>
 
               {/* Summary */}
-              <aside className="rounded-[var(--radius-ui)] border border-line bg-surface p-6 lg:sticky lg:top-24">
+              <aside className="rounded-[var(--radius-ui)] bg-surface p-6 lg:sticky lg:top-24">
                 <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">Order summary</h2>
 
                 <dl className="mt-5 space-y-3 text-sm">
@@ -246,7 +246,7 @@ function CartPages() {
                   ))}
                 </dl>
 
-                <div className="my-5 h-px bg-line" />
+                <div className="h-5" aria-hidden />
 
                 <div className="flex items-baseline justify-between">
                   <span className="text-sm text-fg">Total</span>

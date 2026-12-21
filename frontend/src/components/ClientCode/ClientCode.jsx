@@ -15,7 +15,7 @@ const LOG_DOT = {
 };
 
 const ConnectionStatus = ({ isConnected }) => (
-    <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs">
+    <div className="inline-flex items-center gap-2 rounded-full bg-raised px-3 py-1.5 font-mono text-xs">
         <span className="relative flex h-2 w-2">
             {isConnected && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />}
             <span className={`relative inline-flex h-2 w-2 rounded-full ${isConnected ? 'bg-emerald-500' : 'bg-red-500'}`} />
@@ -105,8 +105,8 @@ function ClientCode() {
                 </div>
 
                 {/* Real-time logs */}
-                <aside className="flex h-[560px] flex-col overflow-hidden rounded-[var(--radius-ui)] border border-line bg-surface xl:sticky xl:top-24 xl:col-span-4">
-                    <header className="flex h-11 shrink-0 items-center justify-between border-b border-line px-4">
+                <aside className="flex h-[560px] flex-col overflow-hidden rounded-[var(--radius-ui)] bg-surface xl:sticky xl:top-24 xl:col-span-4">
+                    <header className="flex h-11 shrink-0 items-center justify-between px-4">
                         <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">Live logs</h2>
                         <button
                             onClick={handleClearLogs}
