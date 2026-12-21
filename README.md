@@ -3,6 +3,20 @@
 WaveDrive is a **gesture-controlled smart car platform** that enables real-time vehicle control using hand gestures.  
 It integrates computer vision, real-time communication, and microservices architecture to deliver a low-latency and robust control experience.  
 
+![Wave Drive home page](docs/screenshots/home.jpg)
+
+---
+
+## 📸 Screenshots
+
+| Live console | Gesture mapping |
+| --- | --- |
+| ![Live console with gesture and car camera feeds, SSH terminal and drive controls](docs/screenshots/console.jpg) | ![Codebase page listing each gesture, how it is detected and the command it sends](docs/screenshots/codebase.jpg) |
+| **Hardware kits** | **Sign in** |
+| ![Kit page with the WaveX Two kit, price and contents](docs/screenshots/kit.jpg) | ![Sign-in page with a tracked-hand illustration](docs/screenshots/login.jpg) |
+
+The UI ships with dark and light themes; the toggle sits in the navbar.
+
 ---
 
 ## ✨ Features
@@ -40,28 +54,28 @@ WaveDrive/
 
 ## 🧪 Sample Gestures
 
-* ✋ Palm → **Stop**
-* 👉 Point Right → **Turn Right**
-* 👈 Point Left → **Turn Left**
-* ✊ Fist → **Move Forward**
-* 🖐️ Open Hand → **Move Backward**
+* ✋ Open palm, fingers up → **Forward**
+* ✊ Fist (hand tipped down) → **Reverse**
+* 👈 Thumb pointing left → **Turn Left**
+* 👉 Thumb pointing right → **Turn Right**
+* ❔ Anything else → **Stop**
 
 *(Custom gestures can be trained by extending the MediaPipe model.)*
 
 ---
 
-Now:
+## 🚀 Running locally
 
-* Frontend → `http://localhost:3000`
+* Frontend → `http://localhost:5173`
 * Backend → `http://localhost:5000`
-* Service → `http://localhost:5001`
+* Service → `http://localhost:6000`
 
 ---
 
 ## 🔧 Tech Stack
 
-* **Frontend**: React
-* **Backend**: Node.js, Express, Socket.IO
+* **Frontend**: React, Vite, Tailwind CSS, Framer Motion
+* **Backend**: Node.js, Express, Socket.IO, PostgreSQL (Sequelize)
 * **Service**: Python, Flask, MediaPipe, OpenCV
 * **Hardware**: Raspberry Pi / Motor Driver module
 
